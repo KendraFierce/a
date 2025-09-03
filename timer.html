@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuristic Timer</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle, #1a0033, #0d001a);
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .timer {
+    color: #fff;
+    font-size: 5em;
+    text-shadow: 
+      0 0 5px #ffcc00, 
+      0 0 10px #ffcc00, 
+      0 0 20px #00ff99, 
+      0 0 30px #9900ff;
+    background: linear-gradient(45deg, #9900ff, #00ff99, #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
+</head>
+<body>
+
+<div class="timer" id="timer">00:00:00</div>
+
+<script>
+  // Set countdown target in seconds
+  let countdown = 3600; // 1 hour
+
+  const timerEl = document.getElementById('timer');
+
+  function updateTimer() {
+    let hours = Math.floor(countdown / 3600);
+    let minutes = Math.floor((countdown % 3600) / 60);
+    let seconds = countdown % 60;
+
+    timerEl.textContent = 
+      String(hours).padStart(2, '0') + ":" +
+      String(minutes).padStart(2, '0') + ":" +
+      String(seconds).padStart(2, '0');
+
+    if (countdown > 0) {
+      countdown--;
+    } else {
+      clearInterval(interval);
+      timerEl.textContent = "TIME UP";
+    }
+  }
+
+  const interval = setInterval(updateTimer, 1000);
+  updateTimer();
+</script>
+
+</body>
+</html>
